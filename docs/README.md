@@ -37,6 +37,20 @@ The balance is held in COBOL working storage, not written to a file or database,
 - The program does not explicitly reject zero or negative amounts, validate the entered amount, or impose a separate transaction limit. It relies on the COBOL numeric fields (`PIC 9(6)V99`) for the amount and balance.
 - Changes remain only in the program's working storage and are not persisted across program runs.
 
+## Node.js accounting application
+
+The modernized application is in `src/accounting`. It preserves the four menu options and the in-memory balance lifecycle. Amounts use integer cents, and credits that would exceed the COBOL balance field's maximum of **999999.99** are rejected to protect data integrity. Zero-value transactions remain allowed; invalid or negative input is rejected.
+
+Run the application and its tests from `src/accounting`:
+
+```sh
+npm install
+npm start
+npm test
+```
+
+The application uses only Node.js built-in modules, so there are no third-party runtime dependencies. To debug it in VS Code, select **Run Accounting Application** in the Run and Debug view.
+
 ## Sequence diagram
 
 ```mermaid
